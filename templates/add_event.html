@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Yangi tadbir qo'shish</h2>
+<form method="POST">
+    <input type="text" name="title" placeholder="Tadbir nomi" required><br><br>
+    
+    <select name="category" required>
+        <option value="">Toifani tanlang</option>
+        <option value="Konsert">Konsert</option>
+        <option value="Konferensiya">Konferensiya</option>
+        <option value="Sport">Sport</option>
+        <option value="Teatr">Teatr va Shou</option>
+    </select><br><br>
+
+    <input type="text" name="location" placeholder="O'tkaziladigan joy (masalan: Humo Arena)" required><br><br>
+    <input type="text" name="date" placeholder="Sana va vaqt (masalan: 2026-09-20 19:00)" required><br><br>
+    <input type="number" name="price" placeholder="Chipta narxi (so'm)" required><br><br>
+    <input type="number" name="available_tickets" placeholder="Mavjud chiptalar soni" required><br><br>
+    <input type="url" name="image_url" placeholder="Afisha rasm URL-manzili" required><br><br>
+    <textarea name="description" placeholder="Tadbir haqida batafsil ma'lumot" required></textarea><br><br>
+    
+    <button type="submit" class="btn">Tadbirni e'lon qilish</button>
+</form>
+{% endblock %}

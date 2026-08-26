@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="search-bar">
+    <form method="GET" action="{{ url_for('index') }}">
+        <input type="text" name="search" placeholder="Tadbir yoki manzil bo'yicha qidirish..." value="{{ search if search else '' }}">
+        <button type="submit" class="btn">Qidirish</button>
+    </form>
+</div>
+
+<h2>{% if selected_category %}{{ selected_category }}lar{% else %}Yaqindagi tadbirlar{% endif %}</h2>
+
+<div class="event-grid">
+    {% for event in events %}
+    <div class="card">
+        <img src="{{ event.image_url }}" alt="{{ event.title }}">
+        <div class="card-body">
+            <span class="badge">{{ event.category }}</span>
+            <h3>{{ event.title }}</h3>
+            <p>📍 <strong>Manzil:</strong> {{ event.location }}</p>
+            <p>📅 <strong>Vaqti:</strong> {{ event.date }}</p>
+            <p>🎟️ <strong>Qolgan chiptalar:</strong> {{ event.available_tickets }} ta</p>
+            <p class="price">{{ "{:,.0f}".format(event.price) }} so'm</p>
+            <a href="{{ url_for('event_detail', event_id=event.id) }}" class="btn">Chipta olish</a>
+        </div>
+    </div>
+    {% else %}
+    <p>Hozircha tadbirlar mavjud emas.</p>
+    {% endfor %}
+</div>
+{% endblock %}

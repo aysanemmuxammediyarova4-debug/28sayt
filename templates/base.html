@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>EventTickets — Tadbirlar va Chiptalar Platformasi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>🎟️ EventTickets</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Barcha tadbirlar</a>
+            <a href="{{ url_for('index', category='Konsert') }}">Konsertlar</a>
+            <a href="{{ url_for('index', category='Konferensiya') }}">Konferensiyalar</a>
+            <a href="{{ url_for('index', category='Sport') }}">Sport</a>
+            <a href="{{ url_for('index', category='Teatr') }}">Teatr</a>
+            <a href="{{ url_for('add_event') }}" class="add-btn">+ Tadbir qo'shish</a>
+        </nav>
+    </header>
+    <hr>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
